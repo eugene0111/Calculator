@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Python Web Calculator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="page">
+      <div class="card">
+        <h1>Calculator</h1>
+        <form method="post" class="calculator-form">
+          <div class="row">
+            <label for="a">First number</label>
+            <input
+              id="a"
+              name="a"
+              type="text"
+              value="{{ a }}"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <div class="row">
+            <label for="operator">Operation</label>
+            <select id="operator" name="operator">
+              <option value="+" {% if operator == '+' %}selected{% endif %}>
+                +
+              </option>
+              <option value="-" {% if operator == '-' %}selected{% endif %}>
+                -
+              </option>
+              <option value="*" {% if operator == '*' %}selected{% endif %}>
+                ×
+              </option>
+              <option value="/" {% if operator == '/' %}selected{% endif %}>
+                ÷
+              </option>
+            </select>
+          </div>
+
+          <div class="row">
+            <label for="b">Second number</label>
+            <input
+              id="b"
+              name="b"
+              type="text"
+              value="{{ b }}"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn-primary">Calculate</button>
+        </form>
+
+        {% if result is not none %}
+        <div class="result">
+          <span>Result:</span>
+          <strong>{{ result }}</strong>
+        </div>
+        {% endif %} {% if error %}
+        <div class="error">
+          <strong>Error:</strong> {{ error }}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </body>
+  </html>
+
